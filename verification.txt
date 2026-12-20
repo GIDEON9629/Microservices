@@ -1,0 +1,7 @@
+Accès croisés refusés aux deux comptes MySQL.
+Catalogue, commandes et erreurs 400/404/409 vérifiés. Cahiers : 50 -> 47.
+Deux réservations concurrentes de 6 sur 8 : 200 et 409, stock final 2.
+Catalogue arrêté : HTTP 503 en 0.046 s. Lecture des commandes disponible.
+Catalogue redémarré : HTTP 201.
+Écriture impossible : HTTP 500, stock 95 -> 92, commandes inchangées (3).
+Table et stock restaurés. Tous les contrôles ont réussi.

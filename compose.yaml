@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      CATALOGUE_PASSWORD: ${CATALOGUE_PASSWORD:?Définir CATALOGUE_PASSWORD}
+      COMMANDES_PASSWORD: ${COMMANDES_PASSWORD:?Définir COMMANDES_PASSWORD}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./shopsmart-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./users.sh:/docker-entrypoint-initdb.d/02-users.sh:ro
+volumes:
+  mysql_data:

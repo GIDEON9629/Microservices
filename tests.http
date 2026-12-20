@@ -1,0 +1,55 @@
+### ShopSmart — requêtes de test (extension "REST Client" de VS Code, ou HTTP Client d'IntelliJ)
+### Tout passe par la GATEWAY (port 8080).
+
+### 1. Lister les produits
+GET http://localhost:8080/api/produits
+
+### 2. Un produit
+GET http://localhost:8080/api/produits/1
+
+### 3. Produit inexistant -> 404
+GET http://localhost:8080/api/produits/999
+
+### 4. Réserver 2 unités -> 200 (stock diminue)
+POST http://localhost:8080/api/produits/1/reserver
+Content-Type: application/json
+
+{ "quantite": 2 }
+
+### 5. Quantité invalide -> 400
+POST http://localhost:8080/api/produits/1/reserver
+Content-Type: application/json
+
+{ "quantite": 0 }
+
+### 6. Stock insuffisant -> 409
+POST http://localhost:8080/api/produits/5/reserver
+Content-Type: application/json
+
+{ "quantite": 100 }
+
+### 7. Créer une commande -> 201
+POST http://localhost:8080/api/commandes
+Content-Type: application/json
+
+{ "produitId": 1, "quantite": 3 }
+
+### 8. Commande sur produit inexistant -> 404
+POST http://localhost:8080/api/commandes
+Content-Type: application/json
+
+{ "produitId": 999, "quantite": 1 }
+
+### 9. Commande avec stock insuffisant -> 409
+POST http://localhost:8080/api/commandes
+Content-Type: application/json
+
+{ "produitId": 5, "quantite": 100 }
+
+### 10. Lister les commandes
+GET http://localhost:8080/api/commandes
+
+### 11. Une commande
+GET http://localhost:8080/api/commandes/1
+
+### 12. Arrêtez product-service puis relancez la requête 7 -> 503
